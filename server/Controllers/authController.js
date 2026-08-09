@@ -1,3 +1,4 @@
+const sendEmail = require('../mailer')
 const User = require('../models/user');
 const {hashPassword, comparePassword} = require ('../Helper/auth');
 const jwt = require('jsonwebtoken');
@@ -8,6 +9,7 @@ const test = (req, res) => {
 
 const registerUser = async (req, res) => {
     try {
+        console.log("--> Register route hit! Body looks like:", req.body);
         const {name, email, password} = req.body; //inputs from fields
 
         if(!name) {
@@ -39,12 +41,16 @@ const registerUser = async (req, res) => {
             name, 
             email, 
             password: hashedPwd
-        })
-        
-        return res.json(user)
+        });
+
+        await sendEmail(email, name);
+
+        return res.status(201).json(user);
+
         
     } catch (error) {
-        console.log(error);
+        console.log("Registration error:", error);
+        return res.status(500).json({ message: error.message });
     }
 }
 
@@ -106,7 +112,6 @@ const getProfile = (req, res) => {
 }
 
 module.exports = {
-    test,
     registerUser,
     loginUser,
     getProfile

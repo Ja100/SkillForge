@@ -7,7 +7,7 @@ const { test, registerUser, loginUser, getProfile } = require('../Controllers/au
 
 
 // api endpoints
-router.get('/', test)
+// router.get('/', test)
 router.post('/register', registerUser) // registerUser is a functions in Controller
 router.post('/login', loginUser)
 router.get('/profile', getProfile)

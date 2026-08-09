@@ -24,7 +24,7 @@ import { UserContextProvider } from '../context/userContext'
 import { Toaster } from 'react-hot-toast'; //for error/success Notification
 
 axios.defaults.baseURL = 'http://localhost:5000'; // Development PORT server
-axios.defaults.baseURL = 'https://ffa-synj.onrender.com'; // Deployment PORT server
+// axios.defaults.baseURL = 'https://ffa-synj.onrender.com'; // Deployment PORT server
 axios.defaults.withCredentials = true;  // give all credentrials to connect to that server port
 
 function App() {
@@ -36,7 +36,7 @@ function App() {
   
         <main className=' overflow-y-auto'>
           <Routes>
-            //Public Routes
+            {/* Public Routes */}
             <Route element = {<AuthLayout/>}>
               <Route path='/' element = {<Home/>}/>
               <Route path='/about' element = {<About/>}/>
@@ -45,7 +45,7 @@ function App() {
               <Route path='/register' element = {<Register/>}/>
             </Route>
 
-            //Protected Routes/Dashboard Routes
+            {/* Protected Routes/Dashboard Routes */}
             <Route element = {<DashboardLayout/>}>
               <Route path='/courseDetails/:title' element = {<Course/>}/>
               <Route path='/profile' element = {<Profile/>}/>

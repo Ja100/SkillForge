@@ -40,16 +40,16 @@ function Register (){
                 <label className="text-slate-100 font-medium text-2xl"> User Registration</label>
                 <input 
                 className="border-2 border-slate-200 p-2.5 pl-3.5 text-slate-900 rounded-md focus:outline-none placeholder:text-slate-200 placeholder:text-center"
-                value={data.name} onChange={(e) => setData({...data, name: e.target.value})}
+                value={data.name || ''} onChange={(e) => setData({...data, name: e.target.value})}
                 type="name" placeholder="NAME"/>
                 <input 
                 className="border-2 border-slate-200 p-2.5 pl-3.5 text-slate-900 rounded-md focus:outline-none placeholder:text-slate-200 placeholder:text-center"
-                value={data.email} onChange={(e) => setData({...data, email: e.target.value})}
+                value={data.email || ''} onChange={(e) => setData({...data, email: e.target.value})}
                 type="email" placeholder="EMAIL"/>
                 
                 <input 
                 className="border-2 border-slate-200 p-2.5 pl-3.5 text-slate-900 rounded-md focus:outline-none placeholder:text-slate-200 placeholder:text-center"
-                value={data.password} onChange={(e) => setData({...data, password: e.target.value})}
+                value={data.password || ''} onChange={(e) => setData({...data, password: e.target.value})}
                 type="password" placeholder="PASSWORD"/>
 
                 <button className="bg-indigo-800 w-56 p-2.5 text-slate-200 text-xl font-bold cursor-pointer rounded-xl hover:bg-indigo-900"
