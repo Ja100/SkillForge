@@ -23,8 +23,7 @@ import axios from 'axios';
 import { UserContextProvider } from '../context/userContext'
 import { Toaster } from 'react-hot-toast'; //for error/success Notification
 
-axios.defaults.baseURL = 'http://localhost:5000'; // Development PORT server
-// axios.defaults.baseURL = 'https://ffa-synj.onrender.com'; // Deployment PORT server
+axios.defaults.baseURL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
 axios.defaults.withCredentials = true;  // give all credentrials to connect to that server port
 
 function App() {
